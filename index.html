@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘锦的个人主页</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        /* 页面主体样式 - 优化灰色背景层次 */
+        body {
+            background-color: #f0f0f0;
+            background-image: linear-gradient(180deg, #f8f8f8 0%, #e9e9e9 100%); /* 渐变背景，增加质感 */
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            line-height: 1.8;
+            color: #333;
+            min-height: 100vh; /* 页面占满屏幕高度 */
+        }
+
+        /* 顶部装饰容器 - 增加视觉焦点 */
+        .header-container {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .header-container::after {
+            content: "";
+            display: block;
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, #e74c3c, #2980b9); /* 渐变分隔线 */
+            margin: 20px auto 0;
+            border-radius: 3px;
+        }
+
+        /* 标题样式 - 升级视觉效果 */
+        h1 {
+            color: #2c3e50; /* 更沉稳的主色调 */
+            font-size: 2.8em;
+            letter-spacing: 3px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+
+        h1::before, h1::after {
+            content: "★";
+            color: #e74c3c;
+            margin: 0 10px;
+            font-size: 0.8em;
+        }
+
+        h2 {
+            color: #2980b9;
+            margin: 50px 0 25px;
+            font-size: 1.8em;
+            border-left: 6px solid #2980b9;
+            padding-left: 15px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            display: inline-block;
+            width: 80px;
+            height: 2px;
+            background-color: #2980b9;
+            margin-left: 15px;
+            vertical-align: middle;
+            opacity: 0.6;
+        }
+
+        /* 段落样式 - 优化可读性 */
+        p {
+            color: #444;
+            margin: 15px 0;
+            font-size: 1.1em;
+            text-indent: 2em; /* 首行缩进，更符合中文阅读习惯 */
+            line-height: 1.9;
+        }
+
+        /* 图片样式 - 升级装饰效果 */
+        img {
+            display: block;
+            margin: 30px auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(41, 128, 185, 0.18); /* 更柔和的阴影 */
+            border: 5px solid #fff;
+            transition: all 0.4s ease; /* 更顺滑的过渡 */
+            transform: translateY(0);
+        }
+
+        img:hover {
+            transform: translateY(-8px) scale(1.03); /* 上移+轻微放大 */
+            box-shadow: 0 12px 25px rgba(41, 128, 185, 0.25);
+        }
+
+        /* 水平线样式 - 隐藏，用其他装饰替代 */
+        hr {
+            display: none;
+        }
+
+        /* 列表样式 - 自定义标记，提升精致度 */
+        ul, ol {
+            margin: 20px 0 20px 50px;
+        }
+
+        ul {
+            list-style: none; /* 隐藏默认标记 */
+        }
+
+        ul li {
+            margin: 12px 0;
+            color: #444;
+            font-size: 1.1em;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        ul li::before {
+            content: "●"; /* 自定义圆形标记 */
+            color: #e74c3c;
+            position: absolute;
+            left: 0;
+            font-size: 0.8em;
+            top: 4px;
+        }
+
+        ol li {
+            margin: 12px 0;
+            color: #444;
+            font-size: 1.1em;
+            list-style-type: decimal-leading-zero; /* 01、02 序号样式 */
+            list-style-color: #2980b9;
+        }
+
+        /* 链接样式 - 升级交互 */
+        a {
+            color: #2980b9;
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #e74c3c;
+            transition: width 0.3s ease;
+        }
+
+        a:hover::after {
+            width: 100%; /* 悬浮时下划线展开 */
+        }
+
+        /* 表格样式 - 升级视觉层次 */
+        table {
+            width: 70%;
+            border-collapse: collapse;
+            margin: 30px auto;
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f1f1f1;
+        }
+
+        th {
+            background: linear-gradient(135deg, #2980b9, #3498db); /* 表头渐变 */
+            color: #fff;
+            font-weight: 600;
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        td {
+            padding: 16px 20px;
+            text-align: center;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 1.05em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.01); /* 行悬浮轻微放大 */
+            transition: transform 0.2s ease;
+        }
+
+        /* 表单样式 - 升级质感 */
+        form {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            max-width: 650px;
+            margin: 30px auto;
+            border: 1px solid #f1f1f1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        form::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #e74c3c, #2980b9); /* 表单顶部渐变条 */
+        }
+
+        form label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.05em;
+            color: #333;
+            background-color: #f9f9f9;
+            transition: all 0.3s ease;
+        }
+
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: #2980b9;
+            box-shadow: 0 0 10px rgba(41, 128, 185, 0.12);
+            background-color: #fff;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 150px;
+            line-height: 1.8;
+        }
+
+        form button {
+            margin-top: 20px;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto; /* 按钮右对齐 */
+        }
+
+        form button:hover {
+            background: linear-gradient(135deg, #1f618d, #2980b9);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(41, 128, 185, 0.2);
+        }
+
+        /* 强调文本样式 - 升级效果 */
+        em {
+            color: #e74c3c;
+            font-style: normal;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(231, 76, 60, 0.1);
+        }
+
+        /* 底部版权信息 - 增加页面完整性 */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 20px 0;
+            color: #777;
+            font-size: 1em;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* 响应式适配 - 手机端优化 */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+            h1 {
+                font-size: 2.2em;
+            }
+            h2 {
+                font-size: 1.5em;
+            }
+            table {
+                width: 95%;
+            }
+            form {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 顶部装饰容器 -->
+<div class="header-container">
+    <h1>欢迎来到刘锦的个人主页</h1>
+</div>
+
+<h2>关于我</h2>
+<img src="swk.jpg" alt="我的照片" height="300" width="200"/>
+<p>大家好!我叫刘锦,今年20岁,是一名大数据专业的大学生。</p>
+<p>我喜欢编程、阅读和打篮球。我的座右铭是:<em>"学无止境,每天进步一点点。"</em></p>
+
+<h2>我的技能</h2>
+<ul>
+    <li>HTML 网页制作（熟练掌握基础布局与样式）</li>
+    <li>Python 编程（熟悉数据分析与爬虫基础）</li>
+    <li>Office 办公软件（Excel数据处理/PPT可视化）</li>
+    <li>打篮球（校篮球队成员，擅长控球后卫位置）</li>
+</ul>
+
+<h2>我的学习计划</h2>
+<ol>
+    <li>深入学习 HTML5 + CSS3 高级特性（动画/响应式）</li>
+    <li>系统学习 CSS 框架（Bootstrap/Tailwind CSS）</li>
+    <li>掌握 JavaScript 核心语法与DOM交互</li>
+    <li>完成大数据可视化个人网站毕业设计</li>
+</ol>
+
+<h2>我喜欢的网站</h2>
+<p>以下是一些我经常访问的优质学习网站:</p>
+<ul>
+    <li><a href="https://www.baidu.com" target="_blank">百度 - 一站式信息检索平台</a></li>
+    <li><a href="https://www.bilibili.com/" target="_blank">哔哩哔哩 - 优质编程学习视频社区</a></li>
+    <li><a href="https://www.python.org/" target="_blank">Python官方文档 - 权威编程学习资料</a></li>
+</ul>
+
+<h2>联系我</h2>
+<table>
+    <tr>
+        <th>联系方式</th>
+        <th>内容</th>
+    </tr>
+    <tr>
+        <td>邮箱</td>
+        <td>liujin@example.com</td>
+    </tr>
+    <tr>
+        <td>电话</td>
+        <td>138-0000-0000</td>
+    </tr>
+    <tr>
+        <td>地址</td>
+        <td>中国北京市海淀区XX大学大数据学院</td>
+    </tr>
+</table>
+
+<h2>给我留言</h2>
+<form>
+    <label for="name">你的名字:</label>
+    <input type="text" id="name" name="name" required placeholder="请输入你的名字（如：张三）">
+
+    <label for="email">你的邮箱:</label>
+    <input type="email" id="email" name="email" required placeholder="请输入你的邮箱（如：zhangsan@163.com）">
+
+    <label for="message">留言内容:</label>
+    <textarea id="message" name="message" rows="4" required placeholder="可以聊聊编程学习、大数据专业，或者篮球～"></textarea>
+
+    <button type="submit">提交留言</button>
+</form>
+
+<!-- 新增底部版权信息 -->
+<footer>
+    © 2025 刘锦的个人主页 | 大数据专业学习记录 | 所有内容均为个人分享
+</footer>
+</body>
+</html>
